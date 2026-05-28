@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>TAP by tap &#8212; NFC &#1331;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;</title>
+  <meta name="description" content="&#1329;&#1398;&#1406;&#1395;&#1377;&#1408; NFC &#1379;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;&#1387; &#1392;&#1377;&#1406;&#1377;&#1412;&#1377;&#1390;&#1400;&#1410;. &#1343;&#1377;&#1408;&#1380;&#1377;&#1388;, &#1379;&#1408;&#1381;&#1388;, &#1391;&#1408;&#1391;&#1398;&#1381;&#1388; &#1415; &#1403;&#1398;&#1403;&#1381;&#1388; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1398;&#1381;&#1408;&#1384; &#1377;&#1398;&#1396;&#1387;&#1403;&#1377;&#1402;&#1381;&#1405; &#1378;&#1408;&#1377;&#1400;&#1410;&#1382;&#1381;&#1408;&#1387;&#1409;.">
+  <meta name="keywords" content="NFC, NFC tools, NFC reader, NFC writer, NDEF, NFC tags, Web NFC, TAP by tap">
+  <meta name="author" content="TAP by tap">
+
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#0a0e27">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TAP by tap">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="msapplication-TileColor" content="#0a0e27">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="TAP by tap &#8212; NFC &#1331;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;">
+  <meta property="og:description" content="&#1329;&#1398;&#1406;&#1395;&#1377;&#1408; NFC &#1379;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;&#1387; &#1392;&#1377;&#1406;&#1377;&#1412;&#1377;&#1390;&#1400;&#1410;. &#1343;&#1377;&#1408;&#1380;&#1377;&#1388;, &#1379;&#1408;&#1381;&#1388;, &#1391;&#1408;&#1391;&#1398;&#1381;&#1388; &#1415; &#1403;&#1398;&#1403;&#1381;&#1388; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1398;&#1381;&#1408;&#1384;.">
+  <meta property="og:type" content="website">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/jpeg" href="assets/icons/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/icons/logo.jpg">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <a href="#home" class="bottom-nav-item active" data-section="home">
+      <span class="bottom-nav-icon">&#127968;</span>
+      <span class="bottom-nav-label">&#1331;&#1388;&#1389;&#1377;&#1406;&#1400;&#1408;</span>
+    </a>
+    <a href="#read" class="bottom-nav-item" data-section="read">
+      <span class="bottom-nav-icon">&#128214;</span>
+      <span class="bottom-nav-label">&#1343;&#1377;&#1408;&#1380;&#1377;&#1388;</span>
+    </a>
+    <a href="#write-url" class="bottom-nav-item" data-section="write">
+      <span class="bottom-nav-icon">&#9999;&#65039;</span>
+      <span class="bottom-nav-label">&#1331;&#1408;&#1381;&#1388;</span>
+    </a>
+    <a href="#clone" class="bottom-nav-item" data-section="clone">
+      <span class="bottom-nav-icon">&#128203;</span>
+      <span class="bottom-nav-label">&#1343;&#1408;&#1391;&#1398;&#1381;&#1388;</span>
+    </a>
+    <a href="#erase" class="bottom-nav-item" data-section="erase">
+      <span class="bottom-nav-icon">&#128465;&#65039;</span>
+      <span class="bottom-nav-label">&#1355;&#1398;&#1403;&#1381;&#1388;</span>
+    </a>
+  </nav>
+
+  <!-- Mobile Hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="&#1348;&#1381;&#1398;&#1397;&#1400;&#1410;">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Mobile Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- PWA Install Prompt -->
+  <div class="install-prompt" id="install-prompt">
+    <div class="install-prompt-content">
+      <img src="assets/icons/logo.jpg" alt="TAP by tap" class="install-icon">
+      <div class="install-text">
+        <strong>&#1359;&#1381;&#1394;&#1377;&#1380;&#1408;&#1381;&#1388; TAP by tap</strong>
+        <span>&#1329;&#1406;&#1381;&#1388;&#1377;&#1409;&#1398;&#1381;&#1388; &#1392;&#1387;&#1396;&#1398;&#1377;&#1391;&#1377;&#1398; &#1383;&#1391;&#1408;&#1377;&#1398;&#1387;&#1398; &#1388;&#1377;&#1406;&#1377;&#1379;&#1400;&#1410;&#1397;&#1398; &#1413;&#1379;&#1407;&#1377;&#1379;&#1400;&#1408;&#1390;&#1396;&#1377;&#1398; &#1392;&#1377;&#1396;&#1377;&#1408;</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btn-install">&#1359;&#1381;&#1394;&#1377;&#1380;&#1408;&#1381;&#1388;</button>
+      <button class="btn-close" id="btn-install-dismiss">&#10005;</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- ========== SIDEBAR (Desktop) ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#home" class="logo">
+          <div class="logo-icon">
+            <img src="assets/icons/logo.jpg" alt="TAP" style="width:28px;height:28px;border-radius:4px;">
+          </div>
+          <div>
+            <div class="logo-text">TAP by tap</div>
+            <div class="logo-badge">PWA</div>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-title">&#1336;&#1398;&#1380;&#1392;&#1377;&#1398;&#1400;&#1410;&#1408;</div>
+          <a href="#home" class="nav-item active" data-section="home">
+            <span class="nav-icon">&#127968;</span>
+            <span class="nav-label">&#1331;&#1388;&#1389;&#1377;&#1406;&#1400;&#1408;</span>
+          </a>
+          <a href="#read" class="nav-item" data-section="read">
+            <span class="nav-icon">&#128214;</span>
+            <span class="nav-label">&#1343;&#1377;&#1408;&#1380;&#1377;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">&#1331;&#1408;&#1381;&#1388; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;</div>
+          <a href="#write-url" class="nav-item" data-section="write-url">
+            <span class="nav-icon">&#128279;</span>
+            <span class="nav-label">URL / &#1344;&#1394;&#1400;&#1410;&#1396;</span>
+          </a>
+          <a href="#write-text" class="nav-item" data-section="write-text">
+            <span class="nav-icon">&#128221;</span>
+            <span class="nav-label">&#1359;&#1381;&#1412;&#1405;&#1407;</span>
+          </a>
+          <a href="#write-wifi" class="nav-item" data-section="write-wifi">
+            <span class="nav-icon">&#128246;</span>
+            <span class="nav-label">WiFi &#1409;&#1377;&#1398;&#1409;</span>
+          </a>
+          <a href="#write-phone" class="nav-item" data-section="write-phone">
+            <span class="nav-icon">&#128222;</span>
+            <span class="nav-label">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</span>
+          </a>
+          <a href="#write-email" class="nav-item" data-section="write-email">
+            <span class="nav-icon">&#9993;&#65039;</span>
+            <span class="nav-label">&#1335;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;</span>
+          </a>
+          <a href="#write-sms" class="nav-item" data-section="write-sms">
+            <span class="nav-icon">&#128172;</span>
+            <span class="nav-label">SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;.</span>
+          </a>
+          <a href="#write-social" class="nav-item" data-section="write-social">
+            <span class="nav-icon">&#127760;</span>
+            <span class="nav-label">&#1357;&#1400;&#1409;. &#1409;&#1377;&#1398;&#1409;&#1381;&#1408;</span>
+          </a>
+          <a href="#write-bluetooth" class="nav-item" data-section="write-bluetooth">
+            <span class="nav-icon">&#128309;</span>
+            <span class="nav-label">Bluetooth</span>
+          </a>
+          <a href="#write-custom" class="nav-item" data-section="write-custom">
+            <span class="nav-icon">&#9881;&#65039;</span>
+            <span class="nav-label">&#1344;&#1377;&#1407;&#1400;&#1410;&#1391; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">&#1331;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;</div>
+          <a href="#clone" class="nav-item" data-section="clone">
+            <span class="nav-icon">&#128203;</span>
+            <span class="nav-label">&#1343;&#1408;&#1391;&#1398;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</span>
+          </a>
+          <a href="#erase" class="nav-item" data-section="erase">
+            <span class="nav-icon">&#128465;&#65039;</span>
+            <span class="nav-label">&#1355;&#1398;&#1403;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+      <!-- Compatibility Banner -->
+      <div class="compat-banner" id="compat-banner">
+        <span class="compat-icon">&#9888;&#65039;</span>
+        <div>
+          <div class="compat-title">&#1330;&#1408;&#1377;&#1400;&#1410;&#1382;&#1381;&#1408;&#1384; &#1401;&#1387; &#1377;&#1403;&#1377;&#1391;&#1409;&#1406;&#1400;&#1410;&#1396;</div>
+          <div class="compat-text">
+            Web NFC-&#1398; &#1392;&#1377;&#1405;&#1377;&#1398;&#1381;&#1388;&#1387; &#1383; &#1396;&#1387;&#1377;&#1397;&#1398; <strong>Chrome Android-&#1400;&#1410;&#1396;</strong> (&#1407;&#1377;&#1408;&#1378;&#1381;&#1408;&#1377;&#1391; 89+)&#1417;
+            &#1330;&#1377;&#1409;&#1381;&#1412; &#1377;&#1397;&#1405; &#1383;&#1403;&#1384; &#1392;&#1377;&#1396;&#1377;&#1407;&#1381;&#1394; Android &#1405;&#1377;&#1408;&#1412;&#1400;&#1410;&#1396; NFC-&#1400;&#1406; &#1396;&#1387;&#1377;&#1409;&#1406;&#1377;&#1390;&#1417;
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== HOME ===== -->
+      <section class="section active" id="section-home">
+        <div class="hero">
+          <div class="hero-icon-wrap">
+            <img src="assets/icons/logo.jpg" alt="TAP by tap" class="hero-app-icon">
+          </div>
+          <h1 class="hero-title">
+            &#1364;&#1400; NFC &#1354;&#1387;&#1407;&#1377;&#1391;&#1398;&#1381;&#1408;&#1384;,<br>
+            <span class="gradient-text">&#1364;&#1400; &#1358;&#1381;&#1408;&#1377;&#1392;&#1405;&#1391;&#1400;&#1394;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;</span>
+          </h1>
+          <p class="hero-subtitle">
+            &#1343;&#1377;&#1408;&#1380;&#1377;&#1388;, &#1379;&#1408;&#1381;&#1388;, &#1391;&#1408;&#1391;&#1398;&#1381;&#1388; &#1415; &#1403;&#1398;&#1403;&#1381;&#1388; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1398;&#1381;&#1408;&#1384; &#1377;&#1398;&#1396;&#1387;&#1403;&#1377;&#1402;&#1381;&#1405; &#1378;&#1408;&#1377;&#1400;&#1410;&#1382;&#1381;&#1408;&#1387;&#1409;&#1417;
+            &#1344;&#1377;&#1406;&#1381;&#1388;&#1406;&#1377;&#1390; &#1398;&#1381;&#1408;&#1378;&#1381;&#1404;&#1398;&#1400;&#1410;&#1396; &#1401;&#1387; &#1402;&#1377;&#1392;&#1377;&#1398;&#1409;&#1406;&#1400;&#1410;&#1396; &#8212; &#1402;&#1377;&#1408;&#1382;&#1377;&#1402;&#1381;&#1405; &#1392;&#1402;&#1381;&#1412; &#1415; &#1379;&#1398;&#1377;&#1409;&#1381;&#1412;&#1417;
+          </p>
+          <div class="hero-actions">
+            <a href="#read" class="btn btn-primary btn-lg">
+              &#128214; &#1343;&#1377;&#1408;&#1380;&#1377;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;
+            </a>
+            <a href="#write-url" class="btn btn-secondary btn-lg">
+              &#9999;&#65039; &#1331;&#1408;&#1381;&#1388; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;
+            </a>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="font-size:1.5rem; text-align:center; margin-bottom: 0.5rem;">&#1339;&#1398;&#1401;&#160;&#1391;&#1377;&#1408;&#1400;&#1394; &#1381;&#1412; &#1377;&#1398;&#1381;&#1388;&#1417;</h2>
+        <p class="section-description" style="text-align:center; margin: 0 auto var(--space-xl);">&#1330;&#1377;&#1409;&#1377;&#1392;&#1377;&#1397;&#1407;&#1381;&#1412; &#1378;&#1400;&#1388;&#1400;&#1408; &#1379;&#1400;&#1408;&#1390;&#1387;&#1412;&#1398;&#1381;&#1408;&#1384;&#1373; &#1393;&#1381;&#1408; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1398;&#1381;&#1408;&#1384; &#1391;&#1377;&#1404;&#1377;&#1406;&#1377;&#1408;&#1381;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</p>
+
+        <div class="feature-grid">
+          <a href="#read" class="glass-card feature-card">
+            <div class="feature-icon read">&#128214;</div>
+            <div class="feature-name">&#1343;&#1377;&#1408;&#1380;&#1377;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</div>
+            <div class="feature-desc">&#1357;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1381;&#1388; &#1415; &#1380;&#1387;&#1407;&#1381;&#1388; &#1378;&#1400;&#1388;&#1400;&#1408; NDEF &#1379;&#1408;&#1377;&#1404;&#1400;&#1410;&#1396;&#1398;&#1381;&#1408;&#1384;, &#1405;&#1381;&#1408;&#1387;&#1377;&#1391;&#1377;&#1398; &#1392;&#1377;&#1396;&#1377;&#1408;&#1384; &#1415; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387; &#1407;&#1381;&#1394;&#1381;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;&#1417;</div>
+          </a>
+          <a href="#write-url" class="glass-card feature-card">
+            <div class="feature-icon write">&#128279;</div>
+            <div class="feature-name">&#1331;&#1408;&#1381;&#1388; URL</div>
+            <div class="feature-desc">&#1331;&#1408;&#1381;&#1388; &#1391;&#1377;&#1397;&#1412;&#1387; &#1392;&#1394;&#1400;&#1410;&#1396; &#1391;&#1377;&#1396; &#1389;&#1400;&#1408;&#1384; &#1392;&#1394;&#1400;&#1410;&#1396; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;&#1417;</div>
+          </a>
+          <a href="#write-text" class="glass-card feature-card">
+            <div class="feature-icon write">&#128221;</div>
+            <div class="feature-name">&#1331;&#1408;&#1381;&#1388; &#1407;&#1381;&#1412;&#1405;&#1407;</div>
+            <div class="feature-desc">&#1354;&#1377;&#1392;&#1381;&#1388; &#1402;&#1377;&#1408;&#1382; &#1407;&#1381;&#1412;&#1405;&#1407;&#1377;&#1397;&#1387;&#1398; &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1398;&#1381;&#1408; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;&#1417;</div>
+          </a>
+          <a href="#write-wifi" class="glass-card feature-card">
+            <div class="feature-icon wifi">&#128246;</div>
+            <div class="feature-name">WiFi &#1391;&#1377;&#1408;&#1379;&#1377;&#1406;&#1400;&#1408;&#1400;&#1410;&#1396;</div>
+            <div class="feature-desc">&#1343;&#1387;&#1405;&#1381;&#1412; WiFi &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; &#8212; &#1392;&#1397;&#1400;&#1410;&#1408;&#1381;&#1408;&#1384; &#1391;&#1392;&#1402;&#1381;&#1398; &#1415; &#1391;&#1396;&#1387;&#1377;&#1398;&#1377;&#1398; &#1377;&#1398;&#1396;&#1387;&#1403;&#1377;&#1402;&#1381;&#1405;&#1417;</div>
+          </a>
+          <a href="#write-phone" class="glass-card feature-card">
+            <div class="feature-icon phone">&#128222;</div>
+            <div class="feature-name">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</div>
+            <div class="feature-desc">&#1331;&#1408;&#1381;&#1388; &#1392;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408; &#1377;&#1408;&#1377;&#1379; &#1382;&#1377;&#1398;&#1379;&#1387; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</div>
+          </a>
+          <a href="#write-email" class="glass-card feature-card">
+            <div class="feature-icon write">&#9993;&#65039;</div>
+            <div class="feature-name">&#1335;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;</div>
+            <div class="feature-desc">&#1331;&#1408;&#1381;&#1388; &#1383;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;&#1387; &#1392;&#1377;&#1405;&#1409;&#1381;&#1373; &#1392;&#1402;&#1400;&#1406; &#1378;&#1377;&#1409;&#1381;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</div>
+          </a>
+          <a href="#write-sms" class="glass-card feature-card">
+            <div class="feature-icon write">&#128172;</div>
+            <div class="feature-name">SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;.</div>
+            <div class="feature-desc">&#1350;&#1377;&#1389;&#1377;&#1402;&#1381;&#1405; &#1388;&#1408;&#1377;&#1409;&#1398;&#1381;&#1388; SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;&#1373; &#1392;&#1402;&#1400;&#1406; &#1400;&#1410;&#1394;&#1377;&#1408;&#1391;&#1381;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</div>
+          </a>
+          <a href="#write-social" class="glass-card feature-card">
+            <div class="feature-icon write">&#127760;</div>
+            <div class="feature-name">&#1357;&#1400;&#1409;. &#1409;&#1377;&#1398;&#1409;&#1381;&#1408;</div>
+            <div class="feature-desc">&#1344;&#1394;&#1400;&#1410;&#1396; &#1380;&#1381;&#1402;&#1387; Instagram, Twitter, TikTok &#1391;&#1377;&#1396; &#1377;&#1397;&#1388; &#1402;&#1408;&#1400;&#1414;&#1387;&#1388;&#1417;</div>
+          </a>
+          <a href="#clone" class="glass-card feature-card">
+            <div class="feature-icon clone">&#128203;</div>
+            <div class="feature-name">&#1343;&#1408;&#1391;&#1398;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</div>
+            <div class="feature-desc">&#1354;&#1377;&#1407;&#1395;&#1381;&#1398;&#1381;&#1388; &#1378;&#1400;&#1388;&#1400;&#1408; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; &#1396;&#1381;&#1391; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1409; &#1396;&#1397;&#1400;&#1410;&#1405;&#1387;&#1398;&#1417;</div>
+          </a>
+          <a href="#erase" class="glass-card feature-card">
+            <div class="feature-icon erase">&#128465;&#65039;</div>
+            <div class="feature-name">&#1355;&#1398;&#1403;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</div>
+            <div class="feature-desc">&#1355;&#1398;&#1403;&#1381;&#1388; &#1378;&#1400;&#1388;&#1400;&#1408; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; &#1415; &#1382;&#1408;&#1400;&#1377;&#1409;&#1398;&#1381;&#1388; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1384;&#1417;</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== READ TAG ===== -->
+      <section class="section" id="section-read">
+        <div class="section-header">
+          <h2 class="section-title">&#1343;&#1377;&#1408;&#1380;&#1377;&#1388; NFC &#1354;&#1387;&#1407;&#1377;&#1391;</h2>
+          <p class="section-description">&#1348;&#1381;&#1408;&#1378;&#1381;&#1409;&#1408;&#1381;&#1412; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1384; &#1393;&#1381;&#1408; &#1405;&#1377;&#1408;&#1412;&#1387; &#1392;&#1381;&#1407;&#1415;&#1387; &#1396;&#1377;&#1405;&#1387;&#1398;&#1373; &#1405;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1381;&#1388;&#1400;&#1410; &#1415; &#1380;&#1387;&#1407;&#1381;&#1388;&#1400;&#1410; &#1378;&#1400;&#1406;&#1377;&#1398;&#1380;&#1377;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;&#1417;</p>
+        </div>
+
+        <div class="glass-card no-hover">
+          <div class="nfc-scan-area" id="read-scan-area">
+            <div class="nfc-icon-container" id="read-icon-container">
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-icon">&#128225;</div>
+            </div>
+            <div class="scan-status" id="read-status">&#1354;&#1377;&#1407;&#1408;&#1377;&#1405;&#1407; &#1383; &#1405;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1396;&#1377;&#1398;</div>
+            <div class="scan-hint" id="read-hint">&#1357;&#1381;&#1394;&#1396;&#1381;&#1412; &#1405;&#1407;&#1400;&#1408;&#1415; &#1379;&#1407;&#1398;&#1406;&#1400;&#1394; &#1391;&#1400;&#1395;&#1377;&#1391;&#1384;&#1373; &#1405;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1400;&#1410;&#1396;&#1384; &#1405;&#1391;&#1405;&#1381;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;</div>
+            <br>
+            <button class="btn btn-primary btn-lg" id="btn-read-scan">
+              &#128214; &#1357;&#1391;&#1405;&#1381;&#1388; &#1405;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1400;&#1410;&#1396;&#1384;
+            </button>
+          </div>
+
+          <div class="result-container" id="read-results" style="display:none;">
+            <h3 class="card-title">&#1354;&#1387;&#1407;&#1377;&#1391;&#1387; &#1407;&#1381;&#1394;&#1381;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;</h3>
+            <div id="read-results-content"></div>
+            <div class="divider"></div>
+            <button class="btn btn-secondary" id="btn-read-again">&#128260; &#1357;&#1391;&#1377;&#1398;&#1377;&#1406;&#1400;&#1408;&#1381;&#1388; &#1377;&#1397;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WRITE (Combined mobile-friendly) ===== -->
+      <section class="section" id="section-write">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</h2>
+          <p class="section-description">&#1336;&#1398;&#1407;&#1408;&#1381;&#1412; &#1387;&#1398;&#1401; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408; &#1379;&#1408;&#1381;&#1388; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;&#1417;</p>
+        </div>
+
+        <div class="write-grid">
+          <div class="write-option active" data-write="url">
+            <span class="write-option-icon">&#128279;</span>
+            <span class="write-option-label">URL</span>
+          </div>
+          <div class="write-option" data-write="text">
+            <span class="write-option-icon">&#128221;</span>
+            <span class="write-option-label">&#1359;&#1381;&#1412;&#1405;&#1407;</span>
+          </div>
+          <div class="write-option" data-write="wifi">
+            <span class="write-option-icon">&#128246;</span>
+            <span class="write-option-label">WiFi</span>
+          </div>
+          <div class="write-option" data-write="phone">
+            <span class="write-option-icon">&#128222;</span>
+            <span class="write-option-label">&#1344;&#1381;&#1404;.</span>
+          </div>
+          <div class="write-option" data-write="email">
+            <span class="write-option-icon">&#9993;&#65039;</span>
+            <span class="write-option-label">&#1335;&#1388;.&#1398;&#1377;&#1396;&#1377;&#1391;</span>
+          </div>
+          <div class="write-option" data-write="sms">
+            <span class="write-option-icon">&#128172;</span>
+            <span class="write-option-label">SMS</span>
+          </div>
+          <div class="write-option" data-write="social">
+            <span class="write-option-icon">&#127760;</span>
+            <span class="write-option-label">&#1357;&#1400;&#1409;.</span>
+          </div>
+          <div class="write-option" data-write="bluetooth">
+            <span class="write-option-icon">&#128309;</span>
+            <span class="write-option-label">BT</span>
+          </div>
+          <div class="write-option" data-write="custom">
+            <span class="write-option-icon">&#9881;&#65039;</span>
+            <span class="write-option-label">&#1344;&#1377;&#1407;&#1400;&#1410;&#1391;</span>
+          </div>
+        </div>
+
+        <!-- Write Sub-Forms -->
+        <div class="glass-card no-hover">
+          <form id="form-write-url-inner" class="write-form active" data-write-form="url">
+            <div class="form-group">
+              <label class="form-label" for="input-url-m">&#1343;&#1377;&#1397;&#1412;&#1387; URL</label>
+              <input type="url" class="form-input" id="input-url-m" placeholder="https://example.com" required>
+              <div class="form-hint">&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; &#1377;&#1396;&#1378;&#1400;&#1394;&#1403; URL-&#1384;, &#1398;&#1381;&#1408;&#1377;&#1404;&#1397;&#1377;&#1388; https://</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9999;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-text-inner" class="write-form" data-write-form="text">
+            <div class="form-group">
+              <label class="form-label" for="input-text-m">&#1359;&#1381;&#1412;&#1405;&#1407;&#1377;&#1397;&#1387;&#1398; &#1378;&#1400;&#1406;&#1377;&#1398;&#1380;&#1377;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;</label>
+              <textarea class="form-textarea" id="input-text-m" placeholder="&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; &#1393;&#1381;&#1408; &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9999;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-wifi-inner" class="write-form" data-write-form="wifi">
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-ssid-m">&#1361;&#1377;&#1398;&#1409;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398; (SSID)</label>
+              <input type="text" class="form-input" id="input-wifi-ssid-m" placeholder="MyWiFiNetwork" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-password-m">&#1331;&#1377;&#1394;&#1407;&#1398;&#1377;&#1378;&#1377;&#1404;</label>
+              <input type="text" class="form-input" id="input-wifi-password-m" placeholder="&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; WiFi &#1379;&#1377;&#1394;&#1407;&#1398;&#1377;&#1378;&#1377;&#1404;&#1384;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-encryption-m">&#1331;&#1377;&#1394;&#1407;&#1398;&#1377;&#1379;&#1408;&#1400;&#1410;&#1396;</label>
+              <select class="form-select" id="input-wifi-encryption-m">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="NONE">&#1353;&#1391;&#1377; (&#1330;&#1377;&#1409;)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><input type="checkbox" id="input-wifi-hidden-m" style="margin-right:8px;">&#1337;&#1377;&#1412;&#1398;&#1406;&#1377;&#1390; &#1409;&#1377;&#1398;&#1409;</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128246; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-phone-inner" class="write-form" data-write-form="phone">
+            <div class="form-group">
+              <label class="form-label" for="input-phone-m">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</label>
+              <input type="tel" class="form-input" id="input-phone-m" placeholder="+374 XX XXX XXX" required>
+              <div class="form-hint">&#1350;&#1381;&#1408;&#1377;&#1404;&#1381;&#1412; &#1381;&#1408;&#1391;&#1408;&#1387; &#1391;&#1400;&#1380;&#1384; &#1396;&#1387;&#1403;&#1377;&#1382;&#1379;&#1377;&#1397;&#1387;&#1398; &#1392;&#1377;&#1396;&#1377;&#1408;&#1398;&#1381;&#1408;&#1387; &#1392;&#1377;&#1396;&#1377;&#1408;</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128222; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-email-inner" class="write-form" data-write-form="email">
+            <div class="form-group">
+              <label class="form-label" for="input-email-m">&#1335;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;&#1387; &#1392;&#1377;&#1405;&#1409;&#1381;</label>
+              <input type="email" class="form-input" id="input-email-m" placeholder="contact@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-email-subject-m">&#1337;&#1381;&#1396;&#1377; (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <input type="text" class="form-input" id="input-email-subject-m" placeholder="&#1330;&#1377;&#1408;&#1415;!">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-email-body-m">&#1330;&#1400;&#1406;&#1377;&#1398;&#1380;&#1377;&#1391;. (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <textarea class="form-textarea" id="input-email-body-m" placeholder="&#1350;&#1377;&#1389;&#1377;&#1402;&#1381;&#1405; &#1388;&#1408;&#1377;&#1409;&#1398;&#1381;&#1388; &#1398;&#1377;&#1396;&#1377;&#1391;&#1384;..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9993;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-sms-inner" class="write-form" data-write-form="sms">
+            <div class="form-group">
+              <label class="form-label" for="input-sms-number-m">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</label>
+              <input type="tel" class="form-input" id="input-sms-number-m" placeholder="+374 XX XXX XXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-sms-body-m">&#1344;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;</label>
+              <textarea class="form-textarea" id="input-sms-body-m" placeholder="&#1331;&#1408;&#1381;&#1412; &#1393;&#1381;&#1408; SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128172; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-social-inner" class="write-form" data-write-form="social">
+            <div class="form-group">
+              <label class="form-label" for="input-social-platform-m">&#1344;&#1377;&#1408;&#1385;&#1377;&#1391;</label>
+              <select class="form-select" id="input-social-platform-m">
+                <option value="instagram">Instagram</option>
+                <option value="twitter">Twitter / X</option>
+                <option value="tiktok">TikTok</option>
+                <option value="facebook">Facebook</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="youtube">YouTube</option>
+                <option value="snapchat">Snapchat</option>
+                <option value="telegram">Telegram</option>
+                <option value="custom">&#1344;&#1377;&#1407;&#1400;&#1410;&#1391; URL</option>
+              </select>
+            </div>
+            <div class="form-group" id="social-username-group-m">
+              <label class="form-label" for="input-social-username-m">&#1365;&#1379;&#1407;&#1377;&#1379;&#1400;&#1408;&#1390;&#1400;&#1394;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398;</label>
+              <input type="text" class="form-input" id="input-social-username-m" placeholder="@&#1393;&#1381;&#1408;&#1377;&#1398;&#1400;&#1410;&#1398;&#1384;" required>
+              <div class="form-hint" id="social-url-preview-m">&#1354;&#1408;&#1400;&#1414;&#1387;&#1388;&#1387; URL-&#1384; &#1391;&#1405;&#1407;&#1381;&#1394;&#1390;&#1406;&#1387; &#1387;&#1398;&#1412;&#1398;&#1377;&#1378;&#1381;&#1408;&#1377;&#1378;&#1377;&#1408;</div>
+            </div>
+            <div class="form-group" id="social-custom-group-m" style="display:none;">
+              <label class="form-label" for="input-social-custom-url-m">&#1354;&#1408;&#1400;&#1414;&#1387;&#1388;&#1387; URL</label>
+              <input type="url" class="form-input" id="input-social-custom-url-m" placeholder="https://example.com/profile">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#127760; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-bluetooth-inner" class="write-form" data-write-form="bluetooth">
+            <div class="form-group">
+              <label class="form-label" for="input-bt-mac-m">MAC &#1392;&#1377;&#1405;&#1409;&#1381;</label>
+              <input type="text" class="form-input" id="input-bt-mac-m" placeholder="AA:BB:CC:DD:EE:FF" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-bt-name-m">&#1357;&#1377;&#1408;&#1412;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398; (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <input type="text" class="form-input" id="input-bt-name-m" placeholder="&#1339;&#1396; &#1378;&#1377;&#1408;&#1393;&#1408;&#1377;&#1389;&#1400;&#1405;">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128309; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+
+          <form id="form-write-custom-inner" class="write-form" data-write-form="custom">
+            <div class="form-group">
+              <label class="form-label" for="input-custom-type-m">&#1331;&#1408;&#1377;&#1404;&#1400;&#1410;&#1396;&#1387; &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <select class="form-select" id="input-custom-type-m">
+                <option value="text">&#1359;&#1381;&#1412;&#1405;&#1407; (T)</option>
+                <option value="url">URI (U)</option>
+                <option value="mime">MIME &#1407;&#1381;&#1405;&#1377;&#1391;</option>
+                <option value="external">&#1329;&#1408;&#1407;&#1377;&#1412;&#1387;&#1398; &#1407;&#1381;&#1405;&#1377;&#1391;</option>
+              </select>
+            </div>
+            <div class="form-group" id="custom-mime-group-m" style="display:none;">
+              <label class="form-label" for="input-custom-mime-m">MIME &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <input type="text" class="form-input" id="input-custom-mime-m" placeholder="application/json">
+            </div>
+            <div class="form-group" id="custom-external-group-m" style="display:none;">
+              <label class="form-label" for="input-custom-external-m">&#1329;&#1408;&#1407;&#1377;&#1412;&#1387;&#1398; &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <input type="text" class="form-input" id="input-custom-external-m" placeholder="example.com:mytype">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-custom-data-m">&#1359;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408; / &#1330;&#1381;&#1404;&#1398;</label>
+              <textarea class="form-textarea" id="input-custom-data-m" placeholder='{"key": "value"}' required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9881;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Individual write sections for desktop sidebar nav -->
+      <section class="section" id="section-write-url">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; URL</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; &#1391;&#1377;&#1397;&#1412;&#1387; &#1392;&#1394;&#1400;&#1410;&#1396; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-url" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-url">&#1343;&#1377;&#1397;&#1412;&#1387; URL</label>
+              <input type="url" class="form-input" id="input-url" placeholder="https://example.com" required>
+              <div class="form-hint">&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; &#1377;&#1396;&#1378;&#1400;&#1394;&#1403; URL-&#1384;, &#1398;&#1381;&#1408;&#1377;&#1404;&#1397;&#1377;&#1388; https://</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9999;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-text">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1407;&#1381;&#1412;&#1405;&#1407;</h2>
+          <p class="section-description">&#1354;&#1377;&#1392;&#1381;&#1388; &#1407;&#1381;&#1412;&#1405;&#1407;&#1377;&#1397;&#1387;&#1398; &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-text" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-text">&#1359;&#1381;&#1412;&#1405;&#1407;&#1377;&#1397;&#1387;&#1398; &#1378;&#1400;&#1406;&#1377;&#1398;&#1380;&#1377;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;</label>
+              <textarea class="form-textarea" id="input-text" placeholder="&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; &#1393;&#1381;&#1408; &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9999;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-wifi">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; WiFi &#1391;&#1377;&#1408;&#1379;&#1377;&#1406;&#1400;&#1408;&#1400;&#1410;&#1396;</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; WiFi &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384;, &#1400;&#1408; &#1378;&#1400;&#1388;&#1400;&#1408;&#1384; &#1391;&#1377;&#1408;&#1400;&#1394;&#1377;&#1398;&#1377;&#1398; &#1392;&#1402;&#1381;&#1388; &#1415; &#1396;&#1387;&#1377;&#1398;&#1377;&#1388;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-wifi" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-ssid">&#1361;&#1377;&#1398;&#1409;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398; (SSID)</label>
+              <input type="text" class="form-input" id="input-wifi-ssid" placeholder="MyWiFiNetwork" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-password">&#1331;&#1377;&#1394;&#1407;&#1398;&#1377;&#1378;&#1377;&#1404;</label>
+              <input type="text" class="form-input" id="input-wifi-password" placeholder="&#1348;&#1400;&#1410;&#1407;&#1412;&#1377;&#1379;&#1408;&#1381;&#1412; WiFi &#1379;&#1377;&#1394;&#1407;&#1398;&#1377;&#1378;&#1377;&#1404;&#1384;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-wifi-encryption">&#1331;&#1377;&#1394;&#1407;&#1398;&#1377;&#1379;&#1408;&#1400;&#1410;&#1396;</label>
+              <select class="form-select" id="input-wifi-encryption">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="NONE">&#1353;&#1391;&#1377; (&#1330;&#1377;&#1409;)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><input type="checkbox" id="input-wifi-hidden" style="margin-right:8px;">&#1337;&#1377;&#1412;&#1398;&#1406;&#1377;&#1390; &#1409;&#1377;&#1398;&#1409;</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128246; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-phone">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1392;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; &#1392;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408; &#1377;&#1408;&#1377;&#1379; &#1382;&#1377;&#1398;&#1379;&#1387; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-phone" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-phone">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</label>
+              <input type="tel" class="form-input" id="input-phone" placeholder="+374 XX XXX XXX" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128222; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-email">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1383;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; &#1383;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;&#1387; &#1392;&#1377;&#1405;&#1409;&#1381;&#1373; &#1392;&#1402;&#1400;&#1406; &#1378;&#1377;&#1409;&#1381;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-email" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-email">&#1335;&#1388;. &#1398;&#1377;&#1396;&#1377;&#1391;&#1387; &#1392;&#1377;&#1405;&#1409;&#1381;</label>
+              <input type="email" class="form-input" id="input-email" placeholder="contact@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-email-subject">&#1337;&#1381;&#1396;&#1377; (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <input type="text" class="form-input" id="input-email-subject" placeholder="&#1330;&#1377;&#1408;&#1415;!">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-email-body">&#1330;&#1400;&#1406;&#1377;&#1398;&#1380;&#1377;&#1391;. (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <textarea class="form-textarea" id="input-email-body" placeholder="&#1350;&#1377;&#1389;&#1377;&#1402;&#1381;&#1405; &#1388;&#1408;&#1377;&#1409;&#1398;&#1381;&#1388; &#1398;&#1377;&#1396;&#1377;&#1391;&#1384;..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9993;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-sms">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; SMS</h2>
+          <p class="section-description">&#1350;&#1377;&#1389;&#1377;&#1402;&#1381;&#1405; &#1388;&#1408;&#1377;&#1409;&#1398;&#1381;&#1388; SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384; &#1392;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;&#1387;&#1398;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-sms" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-sms-number">&#1344;&#1381;&#1404;&#1377;&#1389;&#1400;&#1405;&#1377;&#1392;&#1377;&#1396;&#1377;&#1408;</label>
+              <input type="tel" class="form-input" id="input-sms-number" placeholder="+374 XX XXX XXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-sms-body">&#1344;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;</label>
+              <textarea class="form-textarea" id="input-sms-body" placeholder="&#1331;&#1408;&#1381;&#1412; &#1393;&#1381;&#1408; SMS &#1392;&#1377;&#1394;&#1400;&#1408;&#1380;&#1377;&#1379;&#1408;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128172; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-social">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1405;&#1400;&#1409;. &#1409;&#1377;&#1398;&#1409;&#1381;&#1408;</h2>
+          <p class="section-description">&#1344;&#1394;&#1400;&#1410;&#1396; &#1380;&#1381;&#1402;&#1387; &#1393;&#1381;&#1408; &#1405;&#1400;&#1409;&#1387;&#1377;&#1388;&#1377;&#1391;&#1377;&#1398; &#1409;&#1377;&#1398;&#1409;&#1387; &#1402;&#1408;&#1400;&#1414;&#1387;&#1388;&#1387;&#1398;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-social" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-social-platform">&#1344;&#1377;&#1408;&#1385;&#1377;&#1391;</label>
+              <select class="form-select" id="input-social-platform">
+                <option value="instagram">Instagram</option>
+                <option value="twitter">Twitter / X</option>
+                <option value="tiktok">TikTok</option>
+                <option value="facebook">Facebook</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="youtube">YouTube</option>
+                <option value="snapchat">Snapchat</option>
+                <option value="telegram">Telegram</option>
+                <option value="custom">&#1344;&#1377;&#1407;&#1400;&#1410;&#1391; URL</option>
+              </select>
+            </div>
+            <div class="form-group" id="social-username-group">
+              <label class="form-label" for="input-social-username">&#1365;&#1379;&#1407;&#1377;&#1379;&#1400;&#1408;&#1390;&#1400;&#1394;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398;</label>
+              <input type="text" class="form-input" id="input-social-username" placeholder="@&#1393;&#1381;&#1408;&#1377;&#1398;&#1400;&#1410;&#1398;&#1384;" required>
+              <div class="form-hint" id="social-url-preview">&#1354;&#1408;&#1400;&#1414;&#1387;&#1388;&#1387; URL-&#1384; &#1391;&#1405;&#1407;&#1381;&#1394;&#1390;&#1406;&#1387; &#1387;&#1398;&#1412;&#1398;&#1377;&#1378;&#1381;&#1408;&#1377;&#1378;&#1377;&#1408;</div>
+            </div>
+            <div class="form-group" id="social-custom-group" style="display:none;">
+              <label class="form-label" for="input-social-custom-url">&#1354;&#1408;&#1400;&#1414;&#1387;&#1388;&#1387; URL</label>
+              <input type="url" class="form-input" id="input-social-custom-url" placeholder="https://example.com/profile">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#127760; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-bluetooth">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; Bluetooth</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; Bluetooth &#1382;&#1400;&#1410;&#1379;&#1377;&#1391;&#1409;&#1396;&#1377;&#1398; &#1407;&#1381;&#1394;&#1381;&#1391;&#1400;&#1410;&#1385;&#1397;&#1400;&#1410;&#1398;&#1384;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-bluetooth" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-bt-mac">MAC &#1392;&#1377;&#1405;&#1409;&#1381;</label>
+              <input type="text" class="form-input" id="input-bt-mac" placeholder="AA:BB:CC:DD:EE:FF" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-bt-name">&#1357;&#1377;&#1408;&#1412;&#1387; &#1377;&#1398;&#1400;&#1410;&#1398; (&#1391;&#1377;&#1396;&#1377;&#1406;&#1400;&#1408;)</label>
+              <input type="text" class="form-input" id="input-bt-name" placeholder="&#1339;&#1396; &#1378;&#1377;&#1408;&#1393;&#1408;&#1377;&#1389;&#1400;&#1405;">
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#128309; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="section-write-custom">
+        <div class="section-header">
+          <h2 class="section-title">&#1331;&#1408;&#1381;&#1388; &#1392;&#1377;&#1407;&#1400;&#1410;&#1391; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;</h2>
+          <p class="section-description">&#1331;&#1408;&#1381;&#1388; &#1392;&#1377;&#1407;&#1400;&#1410;&#1391; NDEF &#1379;&#1408;&#1377;&#1404;&#1400;&#1410;&#1396;&#1398;&#1381;&#1408;&#1417;</p>
+        </div>
+        <div class="glass-card no-hover">
+          <form id="form-write-custom" class="write-form active">
+            <div class="form-group">
+              <label class="form-label" for="input-custom-type">&#1331;&#1408;&#1377;&#1404;&#1400;&#1410;&#1396;&#1387; &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <select class="form-select" id="input-custom-type">
+                <option value="text">&#1359;&#1381;&#1412;&#1405;&#1407; (T)</option>
+                <option value="url">URI (U)</option>
+                <option value="mime">MIME &#1407;&#1381;&#1405;&#1377;&#1391;</option>
+                <option value="external">&#1329;&#1408;&#1407;&#1377;&#1412;&#1387;&#1398; &#1407;&#1381;&#1405;&#1377;&#1391;</option>
+              </select>
+            </div>
+            <div class="form-group" id="custom-mime-group" style="display:none;">
+              <label class="form-label" for="input-custom-mime">MIME &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <input type="text" class="form-input" id="input-custom-mime" placeholder="application/json">
+            </div>
+            <div class="form-group" id="custom-external-group" style="display:none;">
+              <label class="form-label" for="input-custom-external">&#1329;&#1408;&#1407;&#1377;&#1412;&#1387;&#1398; &#1407;&#1381;&#1405;&#1377;&#1391;</label>
+              <input type="text" class="form-input" id="input-custom-external" placeholder="example.com:mytype">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="input-custom-data">&#1359;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408; / &#1330;&#1381;&#1404;&#1398;</label>
+              <textarea class="form-textarea" id="input-custom-data" placeholder='{"key": "value"}' required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block">&#9881;&#65039; &#1331;&#1408;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1398;</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== CLONE TAG ===== -->
+      <section class="section" id="section-clone">
+        <div class="section-header">
+          <h2 class="section-title">&#1343;&#1408;&#1391;&#1398;&#1381;&#1388; NFC &#1354;&#1387;&#1407;&#1377;&#1391;</h2>
+          <p class="section-description">&#1354;&#1377;&#1407;&#1395;&#1381;&#1398;&#1381;&#1388; &#1378;&#1400;&#1388;&#1400;&#1408; NDEF &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; &#1396;&#1381;&#1391; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1409; &#1396;&#1397;&#1400;&#1410;&#1405;&#1387;&#1398;&#1417;</p>
+        </div>
+
+        <div class="step-indicator" id="clone-steps">
+          <div class="step active" id="clone-step-1">
+            <div class="step-number">1</div>
+            <span>&#1343;&#1377;&#1408;&#1380;&#1377;&#1388; &#1377;&#1394;&#1378;&#1397;&#1400;&#1410;&#1408;&#1384;</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" id="clone-step-2">
+            <div class="step-number">2</div>
+            <span>&#1331;&#1408;&#1381;&#1388; &#1385;&#1387;&#1408;&#1377;&#1389;&#1387;&#1398;</span>
+          </div>
+        </div>
+
+        <div class="glass-card no-hover">
+          <div class="nfc-scan-area" id="clone-scan-area">
+            <div class="nfc-icon-container" id="clone-icon-container">
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-icon">&#128203;</div>
+            </div>
+            <div class="scan-status" id="clone-status">&#1364;&#1377;&#1397;&#1388; 1&#1417; &#1343;&#1377;&#1408;&#1380;&#1377;&#1388; &#1377;&#1394;&#1378;&#1397;&#1400;&#1410;&#1408;&#1387; &#1402;&#1387;&#1407;&#1377;&#1391;&#1384;</div>
+            <div class="scan-hint" id="clone-hint">&#1357;&#1381;&#1394;&#1396;&#1381;&#1412; &#1391;&#1400;&#1395;&#1377;&#1391;&#1384;&#1373; &#1377;&#1394;&#1378;&#1397;&#1400;&#1410;&#1408;&#1387; &#1402;&#1387;&#1407;&#1377;&#1391;&#1384; &#1391;&#1377;&#1408;&#1380;&#1377;&#1388;&#1400;&#1410; &#1392;&#1377;&#1396;&#1377;&#1408;</div>
+            <br>
+            <button class="btn btn-primary btn-lg" id="btn-clone">&#128203; &#1357;&#1391;&#1405;&#1381;&#1388; &#1391;&#1408;&#1391;&#1398;&#1400;&#1410;&#1396;&#1384;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ERASE TAG ===== -->
+      <section class="section" id="section-erase">
+        <div class="section-header">
+          <h2 class="section-title">&#1355;&#1398;&#1403;&#1381;&#1388; NFC &#1354;&#1387;&#1407;&#1377;&#1391;</h2>
+          <p class="section-description">&#1355;&#1398;&#1403;&#1381;&#1388; &#1378;&#1400;&#1388;&#1400;&#1408; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; NFC &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1409;&#1417;</p>
+        </div>
+
+        <div class="glass-card no-hover">
+          <div class="nfc-scan-area" id="erase-scan-area">
+            <div class="nfc-icon-container" id="erase-icon-container">
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-pulse"></div>
+              <div class="nfc-icon">&#128465;&#65039;</div>
+            </div>
+            <div class="scan-status" id="erase-status">&#1354;&#1377;&#1407;&#1408;&#1377;&#1405;&#1407; &#1383; &#1403;&#1398;&#1403;&#1396;&#1377;&#1398;</div>
+            <div class="scan-hint" id="erase-hint">&#1357;&#1377; &#1396;&#1399;&#1407;&#1377;&#1402;&#1381;&#1405; &#1391;&#1403;&#1398;&#1403;&#1387; &#1378;&#1400;&#1388;&#1400;&#1408; &#1407;&#1406;&#1397;&#1377;&#1388;&#1398;&#1381;&#1408;&#1384; &#1402;&#1387;&#1407;&#1377;&#1391;&#1387;&#1409;</div>
+            <br>
+            <button class="btn btn-danger btn-lg" id="btn-erase">&#128465;&#65039; &#1355;&#1398;&#1403;&#1381;&#1388; &#1402;&#1387;&#1407;&#1377;&#1391;&#1384;</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/nfc.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
